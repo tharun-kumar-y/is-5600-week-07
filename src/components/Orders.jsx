@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BASE_URL } from '../config';
 
 const Orders = () => {
@@ -9,6 +9,19 @@ const Orders = () => {
    * 1. Create a `fetchOrders` function that retrieves all orders from the database
    * 2. Using the `useEffect` hook, update the existing `orders` state object when `fetchOrders` is complete
    **/ 
+  const fetchOrders = async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/orders`)
+      const data = await res.json()
+      setOrders(data)
+    } catch (err) {
+      console.error('Failed to fetch orders', err)
+    }
+  }
+
+  useEffect(() => {
+    fetchOrders()
+  }, [])
 
 
   return (
